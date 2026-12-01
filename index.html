@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Emmanuel Oteng, a Software Engineering student interested in software development, networking and cybersecurity.">
+  <title>Emmanuel Oteng | Portfolio</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #657187;
+      --line: #e5e9f0;
+      --paper: #ffffff;
+      --soft: #f5f7fa;
+      --accent: #3157a4;
+      --accent-soft: #edf2fc;
+      --max-width: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin: 0 auto; }
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand { font-size: 1rem; font-weight: 700; letter-spacing: .02em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      align-items: center;
+      gap: 64px;
+      padding-top: 82px;
+      padding-bottom: 76px;
+    }
+    .kicker { color: var(--accent); font-size: .83rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      margin: 13px 0 18px;
+    }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1.08rem; margin: 0; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .button {
+      display: inline-block;
+      padding: 10px 17px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      font-size: .92rem;
+    }
+    .button.outline { background: white; color: var(--accent); }
+    .photo-wrap {
+      width: min(100%, 285px);
+      aspect-ratio: 4 / 5;
+      justify-self: end;
+      position: relative;
+      background: #eef1f6;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #7b879b;
+      font-size: 3.4rem;
+      font-weight: 700;
+      background: #eef1f6;
+    }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .section-title { margin: 0 0 9px; font-size: 1.85rem; letter-spacing: -.025em; }
+    .section-intro { color: var(--muted); max-width: 690px; margin: 0 0 28px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 42px; }
+    .about-grid p { color: var(--muted); margin: 0 0 13px; }
+    .education-box { padding: 22px; background: var(--soft); border: 1px solid var(--line); border-radius: 9px; }
+    .education-box h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .education-row { display: flex; justify-content: space-between; gap: 15px; padding: 8px 0; border-top: 1px solid #e1e6ee; font-size: .9rem; }
+    .education-row span { color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      border: 1px solid #dfe5ef;
+      background: #fff;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: .9rem;
+      color: #34435a;
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+    }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .project h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .project p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .status {
+      white-space: nowrap;
+      color: #405780;
+      background: var(--accent-soft);
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .project .tech { margin-top: 15px; color: #52627b; font-size: .82rem; }
+    .interests {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+    }
+    .interest-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .interest { padding: 18px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+    .interest h3 { font-size: 1rem; margin: 0 0 5px; }
+    .interest p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .closing { padding: 48px 0; }
+    .closing-inner {
+      background: #f4f6fa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .closing-inner p { color: var(--muted); margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 23px 0; color: var(--muted); font-size: .86rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 58px; }
+      .photo-wrap { justify-self: start; width: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .interest-list { grid-template-columns: 1fr 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 8px; }
+      .nav-links { gap: 16px; flex-wrap: wrap; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .interest-list { grid-template-columns: 1fr; }
+      .project-top { flex-direction: column; }
+      .education-row { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Emmanuel Oteng</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#interests">Interests</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="kicker">Software Engineering Student</div>
+        <h1>Hi, I'm Emmanuel.</h1>
+        <p>
+          I am a Software Engineering student at Takoradi Technical University, Ghana.
+          I enjoy learning how technology works and using what I learn to design and build
+          practical solutions. My interests include software development, networking and cybersecurity.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">View my projects</a>
+          <a class="button outline" href="#about">About me</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo-fallback" id="photoFallback" aria-hidden="true">NO</div>
+        <img src="profile.png" alt="Portrait of Emmanuel Oteng" id="profilePhoto"
+             onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';"
+             onload="document.getElementById('photoFallback').style.display='none';">
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <p class="section-intro">A little about my background, what I am learning and the direction I want to take.</p>
+        <div class="about-grid">
+          <div>
+            <p>
+              I am developing my skills through coursework, independent study and practical projects.
+              I like understanding how the parts of a system fit together, from the user interface
+              and application logic to databases, computers and networks.
+            </p>
+            <p>
+              I am particularly interested in cybersecurity and the systems that keep digital
+              services reliable and secure. I also enjoy exploring AI and how it can support
+              useful technology.
+            </p>
+          </div>
+          <aside class="education-box">
+            <h3>Education</h3>
+            <div class="education-row"><span>Institution</span><strong>Takoradi Technical University</strong></div>
+            <div class="education-row"><span>Programme</span><strong>Bachelor's in Software Engineering</strong></div>
+            <div class="education-row"><span>Current level</span><strong>Level 300</strong></div>
+            <div class="education-row"><span>Index number</span><strong>BC ITS 24 178</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical skills</h2>
+        <p class="section-intro">Technologies and technical areas I have studied or practised and am continuing to improve.</p>
+        <div class="skills">
+          <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
+          <span class="skill">Java</span><span class="skill">C++</span><span class="skill">SQL / PostgreSQL</span>
+          <span class="skill">Networking fundamentals</span><span class="skill">Computer hardware</span>
+          <span class="skill">Troubleshooting</span><span class="skill">Cybersecurity fundamentals</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects & work</h2>
+        <p class="section-intro">
+          A selection of academic work and software ideas I am developing. Project stages are shown honestly;
+          items marked as design or planning are not presented as completed products.
+        </p>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top">
+              <h3>Sentinel X</h3>
+              <span class="status">Project concept</span>
+            </div>
+            <p>
+              An AI-assisted network monitoring and security platform concept focused on
+              vulnerability assessment, risk analysis and report generation. The aim is to
+              turn network findings into clearer, actionable security insights.
+            </p>
+            <div class="tech">Focus: Cybersecurity · Networking · AI · Reporting</div>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <h3>Hostel Management System</h3>
+              <span class="status">Academic project</span>
+            </div>
+            <p>
+              A database-design project for managing students, hostels, rooms, bookings and
+              payments. The work includes identifying entities, defining relationships and
+              developing a structured database model.
+            </p>
+            <div class="tech">Focus: Database design · ER diagrams · SQL</div>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <h3>Electronics E-commerce Platform</h3>
+              <span class="status">Design stage</span>
+            </div>
+            <p>
+              A proposed single-vendor online store for phones and laptops, with product
+              management, an admin dashboard, customer enquiries, negotiation and delivery
+              coordination.
+            </p>
+            <div class="tech">Planned stack: Java · Spring Boot · Database · Web / Mobile</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="interests" id="interests">
+      <div class="container">
+        <h2 class="section-title">Areas of interest</h2>
+        <p class="section-intro">Fields I want to explore more deeply as I grow in technology.</p>
+        <div class="interest-list">
+          <div class="interest"><h3>Cybersecurity</h3><p>Security assessment, defensive security and protecting systems.</p></div>
+          <div class="interest"><h3>Networking</h3><p>Network infrastructure, configuration and troubleshooting.</p></div>
+          <div class="interest"><h3>Software engineering</h3><p>Designing, developing and improving useful applications.</p></div>
+          <div class="interest"><h3>Artificial intelligence</h3><p>Practical AI tools, automation and intelligent systems.</p></div>
+          <div class="interest"><h3>Hardware and repair</h3><p>Computer components, diagnostics, maintenance and repair.</p></div>
+          <div class="interest"><h3>Continuous learning</h3><p>Building experience through practice, projects and certifications.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container closing">
+      <div class="closing-inner">
+        <div class="kicker">My direction</div>
+        <h2 class="section-title">Learning today. Building for tomorrow.</h2>
+        <p>
+          My goal is to become a well-rounded technology professional, with strong practical
+          foundations in software engineering and cybersecurity. I intend to keep learning,
+          building useful projects and improving through real-world experience.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Emmanuel Oteng</span>
+      <span>Software Engineering · Takoradi Technical University</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
